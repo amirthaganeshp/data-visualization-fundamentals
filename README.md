@@ -6,6 +6,7 @@ Practical Tableau Desktop & Prep patterns, Level of Detail (LOD) and table calcu
 
 | Section | Focus |
 |---|---|
+| `00_tableau_basics_cheatsheet` | Blue vs Green pills, Order of Operations, and core LOD/Table Calc formulas |
 | `01_tableau_prep_and_modeling` | Tableau Prep cleaning steps, relationships vs joins, extracts & `.hyper` performance |
 | `02_calculated_fields_and_lod` | Row vs aggregate calcs, `FIXED`/`INCLUDE`/`EXCLUDE` LODs, Tableau order of operations |
 | `03_dashboard_design_and_actions` | Chart selection (lollipop, treemap, maps, dual-axis), parameters & dashboard actions |
