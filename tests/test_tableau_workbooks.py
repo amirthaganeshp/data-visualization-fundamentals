@@ -36,3 +36,17 @@ def test_cli_inspects_all_workbooks(capsys: pytest.CaptureFixture[str]):
     assert rc == 0
     out = capsys.readouterr().out
     assert "CategoryQuantity [LOD]" in out
+
+
+def test_basics_demo_computes_row_agg_and_fixed_lod():
+    import importlib.util
+
+    demo_path = REPO_ROOT / "00_tableau_basics_cheatsheet" / "demo_basics.py"
+    spec = importlib.util.spec_from_file_location("demo_basics", demo_path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    res = mod.compute_tableau_patterns()
+    assert res["region_fixed_totals"] == {"East": 1600.0, "West": 1400.0}
+    assert res["region_aggregate_margins"] == {"East": 0.15, "West": 0.1571}

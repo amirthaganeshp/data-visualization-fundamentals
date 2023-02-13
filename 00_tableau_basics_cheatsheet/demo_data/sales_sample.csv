@@ -1,0 +1,7 @@
+order_id,region,category,sales,profit
+O-101,East,Technology,1000,250
+O-102,East,Furniture,400,-40
+O-103,East,Office Supplies,200,30
+O-104,West,Technology,800,160
+O-105,West,Furniture,500,50
+O-106,West,Office Supplies,100,10
