@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau Visualization Playbook | Interactive Visual Guide</title>
+  <meta name="description" content="Interactive guide to Tableau Blue vs Green pills, FIXED/INCLUDE/EXCLUDE LOD expressions, Order of Operations funnel, and packaged Superstore & FDIC workbooks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand-group">
+        <a class="back-link" href="https://amirthaganeshp.github.io/">← Portfolio</a>
+        <span class="sep">/</span>
+        <span class="brand-title">Tableau Viz Playbook</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn-outline" href="https://github.com/amirthaganeshp/tableau-viz-playbook" target="_blank" rel="noopener">GitHub Repo →</a>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Tableau Desktop · LOD Expressions · Order of Operations</p>
+      <h1>Tableau Visualization Playbook</h1>
+      <p class="lead">
+        Interactive companion for <code>00_tableau_basics_cheatsheet</code>, LOD calculations (<code>FIXED</code> / <code>INCLUDE</code> / <code>EXCLUDE</code>), Blue Discrete vs Green Continuous pills, and Superstore / FDIC packaged workbooks.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="sec-head">
+        <h2>0. Blue Discrete Pills (Headers) vs Green Continuous Pills (Axes)</h2>
+        <p>Tableau divides every field into <strong>Discrete (Blue)</strong> distinct headers or <strong>Continuous (Green)</strong> continuous axis ranges.</p>
+      </div>
+      <div class="pill-row">
+        <span class="pill-blue">Region (Discrete Dim) → Group Headers</span>
+        <span class="pill-blue">Category (Discrete Dim) → Panes</span>
+        <span class="pill-blue">YEAR(Order Date) → Separate Columns</span>
+        <span class="pill-green">SUM(Sales) → Continuous Axis</span>
+        <span class="pill-green">AVG(Profit Ratio) → Gradient / Axis</span>
+        <span class="pill-green">MONTH(Order Date) → Continuous Trend</span>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel">
+        <div class="sec-head row-between">
+          <div>
+            <h2>1. Interactive LOD Simulator (View Granularity: Region × Category)</h2>
+            <p id="lodDesc">Switch LOD type to watch bar heights re-compute across Regional vs Category vs Sub-Category grain.</p>
+          </div>
+          <div id="lodTabs" class="seg-buttons"></div>
+        </div>
+        <div id="lodChart" class="chart-wrap"></div>
+        <div id="lodMeta" class="meta-bar"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head">
+          <h2>2. Tableau Order of Operations (Click a Stage)</h2>
+          <p>Why Context Filters affect <code>FIXED</code> LODs while regular Dimension Filters only apply <em>after</em> <code>FIXED</code>.</p>
+        </div>
+        <div id="orderFunnel" class="funnel"></div>
+        <div id="orderNote" class="meta-bar"></div>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <div class="sec-head">
+        <h2>3. Packaged Workbooks &amp; Playbook Modules</h2>
+        <p>Inspected automatically via <code>tools/inspect_twb.py</code> and verified in CI.</p>
+      </div>
+      <div id="wbGrid" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Built from <a href="https://github.com/amirthaganeshp/tableau-viz-playbook" target="_blank" rel="noopener">tableau-viz-playbook</a> · Amirtha Ganesh Pugazhendhi</span>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

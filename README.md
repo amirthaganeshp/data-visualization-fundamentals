@@ -2,6 +2,8 @@
 
 Practical Tableau Desktop & Prep patterns, Level of Detail (LOD) and table calculation references, packaged `.twbx` workbooks, and a Python XML metadata inspector (`inspect_twb.py`).
 
+**Live Interactive Visual Lab:** https://amirthaganeshp.github.io/tableau-viz-playbook/
+
 ## Contents
 
 | Section | Focus |
