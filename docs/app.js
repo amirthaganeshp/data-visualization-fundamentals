@@ -50,17 +50,19 @@ function renderFunnel() {
   document.getElementById('orderNote').textContent = `Highlighted Stage: ${STAGES[activeStage][0]} — ${STAGES[activeStage][1]}`;
 }
 
+const TREE = 'https://github.com/amirthaganeshp/tableau-viz-playbook/tree/main';
+const BLOB = 'https://github.com/amirthaganeshp/tableau-viz-playbook/blob/main';
 const CARDS = [
-  ['00_tableau_basics_cheatsheet', 'Blue vs Green pills, shelves, demo_basics.py'],
-  ['01_tableau_prep_and_modeling', 'Relationships (Noodles) vs Joins & .hyper extracts'],
-  ['02_calculated_fields_and_lod', 'FIXED / INCLUDE / EXCLUDE & Row vs Aggregate'],
-  ['03_dashboard_design_and_actions', 'Parameter Actions, Set Actions, Lollipop & Treemaps'],
-  ['01_superstore_forecast_and_maps.twbx', 'Regional sales forecasting & filled geographic maps'],
-  ['02_fdic_bank_ratios_geospatial.twbx', 'FDIC banking financial ratios & geospatial scatter'],
-  ['03_superstore_lod_and_table_calcs.twbx', 'Customer cohort FIXED LOD & window rank comparisons'],
-  ['tools/inspect_twb.py', 'Automated XML audit inspecting datasources & worksheets'],
+  ['00_tableau_basics_cheatsheet', 'Blue vs Green pills, shelves, demo_basics.py', `${TREE}/00_tableau_basics_cheatsheet`],
+  ['01_tableau_prep_and_modeling', 'Relationships (Noodles) vs Joins & .hyper extracts', `${TREE}/01_tableau_prep_and_modeling`],
+  ['02_calculated_fields_and_lod', 'FIXED / INCLUDE / EXCLUDE & Row vs Aggregate', `${TREE}/02_calculated_fields_and_lod`],
+  ['03_dashboard_design_and_actions', 'Parameter Actions, Set Actions, Lollipop & Treemaps', `${TREE}/03_dashboard_design_and_actions`],
+  ['01_superstore_forecast_and_maps.twbx', 'Regional sales forecasting & filled geographic maps', `${BLOB}/workbooks/01_superstore_forecast_and_maps.twbx`],
+  ['02_fdic_bank_ratios_geospatial.twbx', 'FDIC banking financial ratios & geospatial scatter', `${BLOB}/workbooks/02_fdic_bank_ratios_geospatial.twbx`],
+  ['03_superstore_lod_and_table_calcs.twbx', 'Customer cohort FIXED LOD & window rank comparisons', `${BLOB}/workbooks/03_superstore_lod_and_table_calcs.twbx`],
+  ['tools/inspect_twb.py', 'Automated XML audit inspecting datasources & worksheets', `${BLOB}/tools/inspect_twb.py`],
 ];
-document.getElementById('wbGrid').innerHTML = CARDS.map(([n, d]) => `<div class="card"><strong>${n}</strong><span>${d}</span></div>`).join('');
+document.getElementById('wbGrid').innerHTML = CARDS.map(([n, d, url]) => `<a class="card" href="${url}" target="_blank" rel="noopener"><strong>${n} ↗</strong><span>${d}</span></a>`).join('');
 
 renderLod();
 renderFunnel();
