@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Data Visualization Fundamentals | Chart Design, Tableau BI, Python/R & JS 2D/3D</title>
-  <meta name="description" content="Interactive guide to chart selection by analytical goal, visual design integrity, Tableau BI (Editions, Blue vs Green pills, Workspace, LOD & Order of Operations), Power BI, Looker Studio, Python/R & JS 2D/3D libraries.">
+  <title>Data Visualization Fundamentals | Exhaustive Chart Taxonomy, Industry KPIs &amp; Tooling</title>
+  <meta name="description" content="Visual classification of 30+ chart types across 7 families, industry-specific visualization blueprints, visual integrity principles, BI platforms (Tableau, Power BI, Looker), Python/R, and JS 2D/3D WebGL libraries.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261219">
+  <link rel="stylesheet" href="style.css?v=20261219b">
   <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 </head>
 <body>
@@ -28,40 +28,55 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Chart Selection · Visual Integrity · Tableau BI · Power BI / Looker / Python / R · JS 2D &amp; 3D</p>
+      <p class="eyebrow">Chart Classification · Industry Playbooks · Visual Integrity · BI &amp; Code Tooling</p>
       <h1>Data Visualization Fundamentals</h1>
       <p class="lead">
-        Pick the right chart by analytical goal, test visual honesty live (zero baseline, colorblind-safe palettes &amp; data-ink ratio), explore <strong>Tableau BI</strong> concepts with real <code>.twbx</code> workbooks, and compare <strong>BI, Python/R, and JS 2D/3D</strong> tool stacks.
+        Exhaustive visual taxonomy of <strong>30+ chart types across 7 analytical families</strong>, proven <strong>industry visualization blueprints</strong>, live <strong>visual design honesty checks</strong>, and complete tooling across <strong>BI (Power BI, Looker Studio, Tableau)</strong>, <strong>Python/R</strong>, and <strong>JavaScript 2D &amp; 3D</strong>.
       </p>
       <div class="chap-pills">
-        <a href="#chGoal">0. Chart by Analytical Goal</a>
-        <a href="#chIntegrity">1. Visual Integrity Lab</a>
-        <a href="#chTableau">2. Tableau BI Concepts &amp; Pills</a>
-        <a href="#chLod">3. LOD &amp; Order of Operations</a>
-        <a href="#chTools">4. BI, Python/R &amp; JS 2D/3D Stack</a>
-        <a href="#chModules">5. Guides &amp; .twbx Workbooks</a>
+        <a href="#chTaxonomy">0. Visual Chart Taxonomy (30+ Charts)</a>
+        <a href="#chIndustry">1. Best Charts by Industry</a>
+        <a href="#chIntegrity">2. Visual Design &amp; Integrity</a>
+        <a href="#chTools">3. BI, Python/R &amp; JS 2D/3D Stack</a>
+        <a href="#chTableauMini">4. Tableau BI Submodule</a>
+        <a href="#chModules">5. Curriculum Folders</a>
       </div>
     </section>
 
-    <section id="chGoal" class="panel section">
+    <section id="chTaxonomy" class="panel section">
       <div class="sec-head row-between">
         <div>
-          <h2>0. Choose the Chart by Analytical Goal</h2>
-          <p>Click an analytical goal to preview the visual pattern, best chart types, real <code>workbooks/*.twbx</code> examples, and pitfalls to avoid.</p>
+          <h2>0. Visual Classification of Visualization Types (7 Families · 30+ Charts)</h2>
+          <p>Filter by analytical family, then click any chart tile to inspect its visual anatomy, required data, industry best fits, and pitfalls.</p>
         </div>
-        <div id="goalTabs" class="seg-buttons"></div>
+        <div id="famTabs" class="seg-buttons"></div>
+      </div>
+      <div id="taxGrid" class="tax-grid"></div>
+      <div class="two-col">
+        <div id="taxSvg" class="chart-wrap"></div>
+        <div id="taxDetail"></div>
+      </div>
+    </section>
+
+    <section id="chIndustry" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>1. Industry Visualization Playbook: Best Charts &amp; KPIs by Domain</h2>
+          <p>Select an industry to see the highest-signal 3-chart executive layout, key KPIs, recommended libraries, and domain traps.</p>
+        </div>
+        <div id="indTabs" class="seg-buttons"></div>
       </div>
       <div class="two-col">
-        <div id="goalChart" class="chart-wrap"></div>
-        <div id="goalInfo"></div>
+        <div id="indSvg" class="chart-wrap"></div>
+        <div id="indCards" class="card-grid"></div>
       </div>
     </section>
 
     <section id="chIntegrity" class="panel section">
       <div class="sec-head row-between">
         <div>
-          <h2>1. Visual Design &amp; Data Integrity Principles (Honest vs Misleading Toggle)</h2>
-          <p>Switch rules live to see how truncated axes, rainbow palettes, or unsorted clutter distort executive decisions.</p>
+          <h2>2. Visual Design &amp; Data Integrity Lab (Honest vs Misleading Toggle)</h2>
+          <p>Test how zero-baselines, purposeful color, colorblind-safe Blue/Orange palettes, and sorting protect executive truth.</p>
         </div>
         <div id="intTabs" class="seg-buttons"></div>
       </div>
@@ -71,52 +86,11 @@
       </div>
     </section>
 
-    <section id="chTableau" class="panel section">
-      <div class="sec-head row-between">
-        <div>
-          <h2>2. Tableau BI Concepts, Editions &amp; Real Workbook Examples</h2>
-          <p>Switch tabs across Editions &amp; Files (<code>.twb</code>/<code>.twbx</code>), Data Pane Pills (Blue Discrete vs Green Continuous), and Workspace Building Blocks.</p>
-        </div>
-        <div id="tabTabs" class="seg-buttons"></div>
-      </div>
-      <div class="inline-controls" id="pillToggleRow">
-        <span>Data Pane Pill Mode Preview:</span>
-        <div id="pillModeBtns" class="seg-buttons"></div>
-      </div>
-      <div class="two-col">
-        <div id="tabDiagram" class="chart-wrap"></div>
-        <div id="tabCards" class="card-grid"></div>
-      </div>
-    </section>
-
-    <section id="chLod" class="section two-col">
-      <div class="panel">
-        <div class="sec-head row-between">
-          <div>
-            <h2>3A. Tableau LOD Simulator (Superstore View Grain)</h2>
-            <p id="lodDesc">Switch LOD expressions to compare Region × Category vs <code>FIXED</code> / <code>EXCLUDE</code> / <code>INCLUDE</code>.</p>
-          </div>
-          <div id="lodTabs" class="seg-buttons"></div>
-        </div>
-        <div id="lodChart" class="chart-wrap"></div>
-        <div id="lodMeta" class="meta-bar"></div>
-      </div>
-
-      <div class="panel">
-        <div class="sec-head">
-          <h2>3B. Tableau Order of Operations (Click a Stage)</h2>
-          <p>Why Context Filters affect <code>FIXED</code> LODs while regular Dimension Filters execute <em>after</em> <code>FIXED</code>.</p>
-        </div>
-        <div id="orderFunnel" class="funnel"></div>
-        <div id="orderNote" class="meta-bar"></div>
-      </div>
-    </section>
-
     <section id="chTools" class="panel section">
       <div class="sec-head row-between">
         <div>
-          <h2>4. Popular Visualization Tool Stack &amp; JavaScript 2D/3D Libraries</h2>
-          <p>Compare BI platforms, spreadsheets/editorial tools, Python &amp; R, and JavaScript Canvas/SVG/WebGL libraries.</p>
+          <h2>3. Tooling Landscape: BI Platforms, Python/R &amp; JS 2D/3D Engines</h2>
+          <p>Compare BI platforms, spreadsheets &amp; journalism tools, Python/R libraries, and JavaScript Canvas/SVG/WebGL options.</p>
         </div>
         <div id="toolTabs" class="seg-buttons"></div>
       </div>
@@ -126,11 +100,11 @@
           <div class="inline-controls">
             <label>Primary Workflow:
               <select id="recFlow">
-                <option value="bi">Executive Self-Serve BI Dashboard</option>
-                <option value="eda">Statistical EDA &amp; ML Notebook</option>
-                <option value="web2d">Fast Web / React SaaS Dashboard</option>
-                <option value="bespoke">Bespoke Editorial SVG / Journalism</option>
-                <option value="viz3d">High-Volume / 3D WebGL Scene</option>
+                <option value="bi">Executive Self-Serve BI (Tableau / Power BI / Looker)</option>
+                <option value="eda">Statistical EDA &amp; Research (Python / R ggplot2)</option>
+                <option value="web2d">Fast Web &amp; React SaaS (Chart.js / Recharts / ApexCharts)</option>
+                <option value="bespoke">Bespoke Editorial SVG (D3.js / Datawrapper / Flourish)</option>
+                <option value="viz3d">High-Volume &amp; 3D WebGL (Three.js / Plotly.js / ECharts-GL)</option>
               </select>
             </label>
           </div>
@@ -140,10 +114,24 @@
       </div>
     </section>
 
+    <section id="chTableauMini" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>4. Specialized BI Spotlight: Tableau Submodule (<code>03_tableau_bi/</code>)</h2>
+          <p>Tableau is one dedicated subfolder inside this repository. Explore its core concepts interactively or open the full subfolder on GitHub.</p>
+        </div>
+        <div id="tabMiniTabs" class="seg-buttons"></div>
+      </div>
+      <div class="two-col">
+        <div id="tabMiniChart" class="chart-wrap"></div>
+        <div id="tabMiniInfo" class="card-grid"></div>
+      </div>
+    </section>
+
     <section id="chModules" class="section panel">
       <div class="sec-head">
-        <h2>5. Segmented Markdown Handbooks &amp; Packaged <code>.twbx</code> Workbooks</h2>
-        <p>Verified in CI with <code>tools/inspect_twb.py</code>, <code>ruff</code>, and <code>pytest</code>. Click any card to open on GitHub.</p>
+        <h2>5. Segmented Curriculum Folders &amp; Real Workbooks</h2>
+        <p>Click any folder card to read its Markdown guides, code snippets, or inspect packaged <code>.twbx</code> files.</p>
       </div>
       <div id="wbGrid" class="card-grid"></div>
     </section>
@@ -152,6 +140,6 @@
   <footer class="wrap footer">
     <span>Built from <a href="https://github.com/amirthaganeshp/data-visualization-fundamentals" target="_blank" rel="noopener">data-visualization-fundamentals</a> · Amirtha Ganesh Pugazhendhi</span>
   </footer>
-  <script src="app.js?v=20261219" defer></script>
+  <script src="app.js?v=20261219b" defer></script>
 </body>
 </html>

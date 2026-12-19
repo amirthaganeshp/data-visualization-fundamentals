@@ -1,28 +1,26 @@
-# Data Visualization Fundamentals (Core Design · Tableau BI · Python/R · JS 2D/3D)
+# Data Visualization Fundamentals
 
-Visual chart selection, data integrity principles, **Tableau BI** core concepts & real packaged `.twbx` examples, **Power BI / Looker Studio / Python / R (`ggplot2`)**, **JavaScript (`Chart.js`, `D3.js`, `ECharts`, `ApexCharts`, `Plotly.js`, `Recharts`, `Highcharts`, `Three.js`)**, and an automated Python `.twb/.twbx` XML inspector.
+A comprehensive, tool-agnostic guide to **visual communication**, **exhaustive chart taxonomy** (30+ chart types across 7 analytical families), **industry KPI & chart blueprints**, **visual design integrity**, **Tableau BI** (`03_tableau_bi/`), **Power BI / Looker Studio / Python / R (`ggplot2`)**, and **JavaScript 2D & 3D WebGL libraries**.
 
 **Live Interactive Visual Lab:** https://amirthaganeshp.github.io/data-visualization-fundamentals/
 
-## Curriculum Modules
+## Curriculum Structure
 
-| Section | Focus & Handbooks |
+| Folder | What You Learn |
 |---|---|
-| `00_viz_fundamentals_and_design` | [01_choose_chart_by_analytical_goal.md](00_viz_fundamentals_and_design/01_choose_chart_by_analytical_goal.md) (6 analytical goals + pitfalls), [02_visual_design_and_integrity.md](00_viz_fundamentals_and_design/02_visual_design_and_integrity.md) (Zero axes, purposeful color, colorblind-safe, data-ink ratio, logical sorting) |
-| `00_tableau_basics_cheatsheet` | [README.md](00_tableau_basics_cheatsheet/README.md) (Desktop vs Public vs Prep, `.twb` vs `.twbx`, Blue Discrete vs Green Continuous pills, Workspace & `Show Me`), [demo_basics.py](00_tableau_basics_cheatsheet/demo_basics.py) + [sales_sample.csv](00_tableau_basics_cheatsheet/demo_data/sales_sample.csv) |
-| `01_tableau_prep_and_modeling` | [README.md](01_tableau_prep_and_modeling/README.md) — Tableau Prep cleaning, Relationships (Noodles) vs Joins & `.hyper` extracts |
-| `02_calculated_fields_and_lod` | [README.md](02_calculated_fields_and_lod/README.md) — Row vs aggregate calcs, `FIXED`/`INCLUDE`/`EXCLUDE` LODs & Tableau Order of Operations |
-| `03_dashboard_design_and_actions` | [README.md](03_dashboard_design_and_actions/README.md) — Real Superstore/FDIC patterns (Lollipop, Maps, Treemaps, Forecasts), Parameters & Actions |
-| `04_bi_and_coding_viz_stack` | [01_bi_spreadsheets_and_design_tools.md](04_bi_and_coding_viz_stack/01_bi_spreadsheets_and_design_tools.md) (Tableau, Power BI, Looker Studio, Python, R `ggplot2`, Excel/Datawrapper/Flourish), [02_javascript_and_3d_viz_libraries.md](04_bi_and_coding_viz_stack/02_javascript_and_3d_viz_libraries.md) (Chart.js, D3, ECharts, ApexCharts, Plotly, Recharts, Highcharts, Three.js 2D/3D) |
-| `workbooks/` | Packaged `.twbx` examples: [Superstore Forecast & Maps](workbooks/01_superstore_forecast_and_maps.twbx), [FDIC Bank Ratios](workbooks/02_fdic_bank_ratios_geospatial.twbx), [Superstore LOD & Ranks](workbooks/03_superstore_lod_and_table_calcs.twbx) |
-| `tools/inspect_twb.py` | Python CLI inspecting `.twb`/`.twbx` XML for datasources, worksheets, dashboards, and LOD formulas |
+| `00_viz_fundamentals_and_design/` | [01_choose_chart_by_analytical_goal.md](00_viz_fundamentals_and_design/01_choose_chart_by_analytical_goal.md) (Goal-based selection) & [02_visual_design_and_integrity.md](00_viz_fundamentals_and_design/02_visual_design_and_integrity.md) (Zero baselines, colorblind safety, data-ink ratio, sorting) |
+| `01_exhaustive_chart_taxonomy/` | [Comparison & Trends](01_exhaustive_chart_taxonomy/01_comparison_ranking_and_trends.md) (Bar, Lollipop, Bullet, Dumbbell, Slope, Radar, Line, Area, Streamgraph, Candlestick, Waterfall, Gantt), [Distributions, Relationships & Composition](01_exhaustive_chart_taxonomy/02_distributions_relationships_and_part_to_whole.md) (Histogram, KDE, Box, Violin, Ridgeline, Beeswarm, Scatter, Bubble, Hexbin, Heatmap, Treemap, Sunburst, Waffle, Funnel), [Flows, Networks & Geospatial](01_exhaustive_chart_taxonomy/03_flow_networks_hierarchy_and_geospatial.md) (Sankey, Chord, Node-Link, Adjacency, Choropleth, Symbol, Geo Flow) |
+| `02_industry_use_cases_and_kpis/` | [Industry Visualization Playbook](02_industry_use_cases_and_kpis/README.md) — Proven chart pairings, KPIs & pitfalls across Finance, E-Commerce, SaaS, Healthcare, Supply Chain & Marketing |
+| `03_tableau_bi/` | Dedicated Tableau subfolder: [README.md](03_tableau_bi/README.md) — Editions & `.twb`/`.twbx`, Blue vs Green pills, Prep, LODs, Order of Operations, `demo_basics.py` & 3 real `.twbx` workbooks |
+| `04_bi_and_coding_viz_stack/` | [BI, Python/R & Design Tools](04_bi_and_coding_viz_stack/01_bi_spreadsheets_and_design_tools.md) (Tableau, Power BI, Looker Studio, Matplotlib, Seaborn, Plotly, R `ggplot2`, Excel/Datawrapper/Flourish) & [JS 2D/3D Libraries](04_bi_and_coding_viz_stack/02_javascript_and_3d_viz_libraries.md) (Chart.js, D3.js, Apache ECharts, ApexCharts, Plotly.js, Recharts, Highcharts, Three.js) |
+| `tools/inspect_twb.py` | Python CLI inspecting packaged Tableau `.twb`/`.twbx` XML metadata |
 
 ## Quickstart
 
 ```bash
 uv sync
-uv run python tools/inspect_twb.py workbooks/*.twbx
-uv run python 00_tableau_basics_cheatsheet/demo_basics.py
+uv run python tools/inspect_twb.py 03_tableau_bi/workbooks/*.twbx
+uv run python 03_tableau_bi/demo_basics.py
 uv run ruff check .
 uv run pytest -v
 ```

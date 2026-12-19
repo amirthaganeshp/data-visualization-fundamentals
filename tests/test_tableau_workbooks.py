@@ -4,7 +4,7 @@ import pytest
 from inspect_twb import inspect_workbook, main
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-WORKBOOKS_DIR = REPO_ROOT / "workbooks"
+WORKBOOKS_DIR = REPO_ROOT / "03_tableau_bi" / "workbooks"
 
 
 def test_all_packaged_workbooks_parse_cleanly():
@@ -41,7 +41,7 @@ def test_cli_inspects_all_workbooks(capsys: pytest.CaptureFixture[str]):
 def test_basics_demo_computes_row_agg_and_fixed_lod():
     import importlib.util
 
-    demo_path = REPO_ROOT / "00_tableau_basics_cheatsheet" / "demo_basics.py"
+    demo_path = REPO_ROOT / "03_tableau_bi" / "demo_basics.py"
     spec = importlib.util.spec_from_file_location("demo_basics", demo_path)
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)

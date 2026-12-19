@@ -21,6 +21,6 @@ jobs:
       - name: Lint with ruff
         run: uv run ruff check .
       - name: Inspect packaged Tableau workbooks
-        run: uv run python tools/inspect_twb.py workbooks/*.twbx
+        run: uv run python tools/inspect_twb.py 03_tableau_bi/workbooks/*.twbx
       - name: Run pytest
         run: uv run pytest -v
