@@ -147,15 +147,7 @@ function renderClassics() {
       ? `<img class="plate-img" src="assets/challenger_rockets.jpg" alt="Original Morton Thiokol Rocket Order O-Ring Table">`
       : `<img class="plate-img" src="assets/challenger_tufte_scatter.jpg" alt="Edward Tufte Challenger O-Ring Damage vs Temperature Scatter Plot">`;
   } else {
-    document.getElementById('classicVisual').innerHTML = `
-      <svg viewBox="0 0 400 210">
-        <text x="8" y="15" fill="var(--muted)" font-size="11">John Snow (1854) — Broad Street Water Pump Outbreak Cluster</text>
-        <line x1="30" y1="95" x2="370" y2="85" stroke="var(--border)" stroke-width="10"/>
-        <line x1="185" y1="28" x2="205" y2="195" stroke="var(--border)" stroke-width="10"/>
-        <circle cx="195" cy="90" r="10" fill="#fb923c"/><text x="210" y="94" fill="#fb923c" font-size="11" font-weight="700">Broad St. Pump (Contaminated)</text>
-        ${[[172, 78], [182, 82], [186, 104], [202, 106], [164, 98], [216, 86], [176, 114], [190, 68], [208, 72], [154, 84], [228, 102]].map(([x, y]) => `<rect x="${x}" y="${y}" width="6" height="10" rx="1" fill="#38bdf8"/>`).join('')}
-        <circle cx="72" cy="158" r="6" fill="#34d399"/><text x="82" y="162" fill="#34d399" font-size="10">Clean Pump (Few Deaths)</text>
-      </svg>`;
+    document.getElementById('classicVisual').innerHTML = `<img class="plate-img" src="assets/snow_1854.jpg" alt="John Snow 1854 Broad Street Cholera Outbreak Map">`;
   }
 
   const cur = CLASSICS.find((c) => c.id === classicId);
