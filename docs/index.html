@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tableau Visualization Playbook | Interactive Visual Guide</title>
-  <meta name="description" content="Interactive guide to Tableau Blue vs Green pills, FIXED/INCLUDE/EXCLUDE LOD expressions, Order of Operations funnel, and packaged Superstore & FDIC workbooks.">
+  <title>Data Visualization Fundamentals | Chart Design, Tableau BI, Python/R & JS 2D/3D</title>
+  <meta name="description" content="Interactive guide to chart selection by analytical goal, visual design integrity, Tableau BI (Editions, Blue vs Green pills, Workspace, LOD & Order of Operations), Power BI, Looker Studio, Python/R & JS 2D/3D libraries.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261219">
   <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 </head>
 <body>
@@ -17,10 +17,10 @@
       <div class="brand-group">
         <a class="back-link" href="https://amirthaganeshp.github.io/">← Portfolio</a>
         <span class="sep">/</span>
-        <span class="brand-title">Tableau Viz Playbook</span>
+        <span class="brand-title">Data Visualization Fundamentals</span>
       </div>
       <div class="top-actions">
-        <a class="btn-outline" href="https://github.com/amirthaganeshp/tableau-viz-playbook" target="_blank" rel="noopener">GitHub Repo →</a>
+        <a class="btn-outline" href="https://github.com/amirthaganeshp/data-visualization-fundamentals" target="_blank" rel="noopener">GitHub Repo →</a>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">◐</button>
       </div>
     </div>
@@ -28,34 +28,73 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Tableau Desktop · LOD Expressions · Order of Operations</p>
-      <h1>Tableau Visualization Playbook</h1>
+      <p class="eyebrow">Chart Selection · Visual Integrity · Tableau BI · Power BI / Looker / Python / R · JS 2D &amp; 3D</p>
+      <h1>Data Visualization Fundamentals</h1>
       <p class="lead">
-        Interactive companion for <code>00_tableau_basics_cheatsheet</code>, LOD calculations (<code>FIXED</code> / <code>INCLUDE</code> / <code>EXCLUDE</code>), Blue Discrete vs Green Continuous pills, and Superstore / FDIC packaged workbooks.
+        Pick the right chart by analytical goal, test visual honesty live (zero baseline, colorblind-safe palettes &amp; data-ink ratio), explore <strong>Tableau BI</strong> concepts with real <code>.twbx</code> workbooks, and compare <strong>BI, Python/R, and JS 2D/3D</strong> tool stacks.
       </p>
-    </section>
-
-    <section class="panel">
-      <div class="sec-head">
-        <h2>0. Blue Discrete Pills (Headers) vs Green Continuous Pills (Axes)</h2>
-        <p>Tableau divides every field into <strong>Discrete (Blue)</strong> distinct headers or <strong>Continuous (Green)</strong> continuous axis ranges.</p>
-      </div>
-      <div class="pill-row">
-        <span class="pill-blue">Region (Discrete Dim) → Group Headers</span>
-        <span class="pill-blue">Category (Discrete Dim) → Panes</span>
-        <span class="pill-blue">YEAR(Order Date) → Separate Columns</span>
-        <span class="pill-green">SUM(Sales) → Continuous Axis</span>
-        <span class="pill-green">AVG(Profit Ratio) → Gradient / Axis</span>
-        <span class="pill-green">MONTH(Order Date) → Continuous Trend</span>
+      <div class="chap-pills">
+        <a href="#chGoal">0. Chart by Analytical Goal</a>
+        <a href="#chIntegrity">1. Visual Integrity Lab</a>
+        <a href="#chTableau">2. Tableau BI Concepts &amp; Pills</a>
+        <a href="#chLod">3. LOD &amp; Order of Operations</a>
+        <a href="#chTools">4. BI, Python/R &amp; JS 2D/3D Stack</a>
+        <a href="#chModules">5. Guides &amp; .twbx Workbooks</a>
       </div>
     </section>
 
-    <section class="section two-col">
+    <section id="chGoal" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>0. Choose the Chart by Analytical Goal</h2>
+          <p>Click an analytical goal to preview the visual pattern, best chart types, real <code>workbooks/*.twbx</code> examples, and pitfalls to avoid.</p>
+        </div>
+        <div id="goalTabs" class="seg-buttons"></div>
+      </div>
+      <div class="two-col">
+        <div id="goalChart" class="chart-wrap"></div>
+        <div id="goalInfo"></div>
+      </div>
+    </section>
+
+    <section id="chIntegrity" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>1. Visual Design &amp; Data Integrity Principles (Honest vs Misleading Toggle)</h2>
+          <p>Switch rules live to see how truncated axes, rainbow palettes, or unsorted clutter distort executive decisions.</p>
+        </div>
+        <div id="intTabs" class="seg-buttons"></div>
+      </div>
+      <div class="two-col">
+        <div id="intChart" class="chart-wrap"></div>
+        <div id="intNotes" class="card-grid"></div>
+      </div>
+    </section>
+
+    <section id="chTableau" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>2. Tableau BI Concepts, Editions &amp; Real Workbook Examples</h2>
+          <p>Switch tabs across Editions &amp; Files (<code>.twb</code>/<code>.twbx</code>), Data Pane Pills (Blue Discrete vs Green Continuous), and Workspace Building Blocks.</p>
+        </div>
+        <div id="tabTabs" class="seg-buttons"></div>
+      </div>
+      <div class="inline-controls" id="pillToggleRow">
+        <span>Data Pane Pill Mode Preview:</span>
+        <div id="pillModeBtns" class="seg-buttons"></div>
+      </div>
+      <div class="two-col">
+        <div id="tabDiagram" class="chart-wrap"></div>
+        <div id="tabCards" class="card-grid"></div>
+      </div>
+    </section>
+
+    <section id="chLod" class="section two-col">
       <div class="panel">
         <div class="sec-head row-between">
           <div>
-            <h2>1. Interactive LOD Simulator (View Granularity: Region × Category)</h2>
-            <p id="lodDesc">Switch LOD type to watch bar heights re-compute across Regional vs Category vs Sub-Category grain.</p>
+            <h2>3A. Tableau LOD Simulator (Superstore View Grain)</h2>
+            <p id="lodDesc">Switch LOD expressions to compare Region × Category vs <code>FIXED</code> / <code>EXCLUDE</code> / <code>INCLUDE</code>.</p>
           </div>
           <div id="lodTabs" class="seg-buttons"></div>
         </div>
@@ -65,26 +104,54 @@
 
       <div class="panel">
         <div class="sec-head">
-          <h2>2. Tableau Order of Operations (Click a Stage)</h2>
-          <p>Why Context Filters affect <code>FIXED</code> LODs while regular Dimension Filters only apply <em>after</em> <code>FIXED</code>.</p>
+          <h2>3B. Tableau Order of Operations (Click a Stage)</h2>
+          <p>Why Context Filters affect <code>FIXED</code> LODs while regular Dimension Filters execute <em>after</em> <code>FIXED</code>.</p>
         </div>
         <div id="orderFunnel" class="funnel"></div>
         <div id="orderNote" class="meta-bar"></div>
       </div>
     </section>
 
-    <section class="section panel">
+    <section id="chTools" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>4. Popular Visualization Tool Stack &amp; JavaScript 2D/3D Libraries</h2>
+          <p>Compare BI platforms, spreadsheets/editorial tools, Python &amp; R, and JavaScript Canvas/SVG/WebGL libraries.</p>
+        </div>
+        <div id="toolTabs" class="seg-buttons"></div>
+      </div>
+      <div id="toolTableWrap" style="overflow-x:auto;"></div>
+      <div class="two-col" style="margin-top:12px;">
+        <div class="panel" style="background:var(--surface-2);">
+          <div class="inline-controls">
+            <label>Primary Workflow:
+              <select id="recFlow">
+                <option value="bi">Executive Self-Serve BI Dashboard</option>
+                <option value="eda">Statistical EDA &amp; ML Notebook</option>
+                <option value="web2d">Fast Web / React SaaS Dashboard</option>
+                <option value="bespoke">Bespoke Editorial SVG / Journalism</option>
+                <option value="viz3d">High-Volume / 3D WebGL Scene</option>
+              </select>
+            </label>
+          </div>
+          <div id="recResult" class="meta-bar" style="color:var(--text);"></div>
+        </div>
+        <pre id="toolCode" class="term"></pre>
+      </div>
+    </section>
+
+    <section id="chModules" class="section panel">
       <div class="sec-head">
-        <h2>3. Packaged Workbooks &amp; Playbook Modules</h2>
-        <p>Inspected automatically via <code>tools/inspect_twb.py</code> and verified in CI.</p>
+        <h2>5. Segmented Markdown Handbooks &amp; Packaged <code>.twbx</code> Workbooks</h2>
+        <p>Verified in CI with <code>tools/inspect_twb.py</code>, <code>ruff</code>, and <code>pytest</code>. Click any card to open on GitHub.</p>
       </div>
       <div id="wbGrid" class="card-grid"></div>
     </section>
   </main>
 
   <footer class="wrap footer">
-    <span>Built from <a href="https://github.com/amirthaganeshp/tableau-viz-playbook" target="_blank" rel="noopener">tableau-viz-playbook</a> · Amirtha Ganesh Pugazhendhi</span>
+    <span>Built from <a href="https://github.com/amirthaganeshp/data-visualization-fundamentals" target="_blank" rel="noopener">data-visualization-fundamentals</a> · Amirtha Ganesh Pugazhendhi</span>
   </footer>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261219" defer></script>
 </body>
 </html>

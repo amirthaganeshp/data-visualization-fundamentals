@@ -1,7 +1,7 @@
 [project]
-name = "tableau-viz-playbook"
-version = "0.1.0"
-description = "Tableau Desktop & Prep playbook: LOD expressions, table calculations, geospatial/forecasting workbooks, and a Python .twb/.twbx XML metadata inspector."
+name = "data-visualization-fundamentals"
+version = "0.2.0"
+description = "Data Visualization Fundamentals: Chart selection, visual design integrity, Tableau BI (.twbx examples, LODs, Order of Operations), Power BI/Looker/Python/R, and JS 2D/3D libraries."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
