@@ -41,6 +41,10 @@ h1 { margin: 0 0 8px; font-size: clamp(1.65rem, 3.2vw, 2.35rem); line-height: 1.
 a.card { display: block; color: inherit; text-decoration: none; transition: border-color 0.15s ease, transform 0.12s ease; }
 a.card:hover { border-color: var(--accent); transform: translateY(-1px); }
 .card strong { color: var(--accent); display: block; margin-bottom: 3px; }
+.badge-pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; border: 1px solid var(--border); background: var(--surface); color: var(--muted); margin-bottom: 6px; }
+.tool-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.mini-link { font-size: 11.5px; font-weight: 600; color: var(--accent); text-decoration: none; border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; background: var(--surface); }
+.mini-link:hover { border-color: var(--accent); }
 .meta-bar { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
 .term { margin: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #070b16; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5; overflow-x: auto; white-space: pre-wrap; }
 [data-theme="light"] .term { background: #0f172a; color: #f8fafc; }

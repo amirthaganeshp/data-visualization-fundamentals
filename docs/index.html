@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261219b">
+  <link rel="stylesheet" href="style.css?v=20261219c">
   <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 </head>
 <body>
@@ -89,16 +89,16 @@
     <section id="chTools" class="panel section">
       <div class="sec-head row-between">
         <div>
-          <h2>3. Tooling Landscape: BI Platforms, Python/R &amp; JS 2D/3D Engines</h2>
-          <p>Compare BI platforms, spreadsheets &amp; journalism tools, Python/R libraries, and JavaScript Canvas/SVG/WebGL options.</p>
+          <h2>3. Broad Classification of Visualization Tools &amp; Coding Libraries</h2>
+          <p>Explore the 3 broad families — <strong>BI &amp; Dashboarding Platforms</strong>, <strong>Code-Based Libraries (Python, R, JS 2D &amp; 3D)</strong>, and <strong>Spreadsheets &amp; Design Tools</strong> — with clickable Official Start Guides &amp; live stack map.</p>
         </div>
         <div id="toolTabs" class="seg-buttons"></div>
       </div>
-      <div id="toolTableWrap" style="overflow-x:auto;"></div>
-      <div class="two-col" style="margin-top:12px;">
+      <div class="two-col" style="margin-bottom:14px;">
+        <div id="toolQuadSvg" class="chart-wrap"></div>
         <div class="panel" style="background:var(--surface-2);">
           <div class="inline-controls">
-            <label>Primary Workflow:
+            <label>Primary Workflow Recommender:
               <select id="recFlow">
                 <option value="bi">Executive Self-Serve BI (Tableau / Power BI / Looker)</option>
                 <option value="eda">Statistical EDA &amp; Research (Python / R ggplot2)</option>
@@ -108,10 +108,12 @@
               </select>
             </label>
           </div>
-          <div id="recResult" class="meta-bar" style="color:var(--text);"></div>
+          <div id="recResult" class="meta-bar" style="color:var(--text);margin-bottom:8px;"></div>
+          <pre id="toolCode" class="term"></pre>
         </div>
-        <pre id="toolCode" class="term"></pre>
       </div>
+      <div id="toolCards" class="card-grid"></div>
+      <div id="toolTableWrap" style="overflow-x:auto;margin-top:14px;"></div>
     </section>
 
     <section id="chTableauMini" class="panel section">
@@ -140,6 +142,6 @@
   <footer class="wrap footer">
     <span>Built from <a href="https://github.com/amirthaganeshp/data-visualization-fundamentals" target="_blank" rel="noopener">data-visualization-fundamentals</a> · Amirtha Ganesh Pugazhendhi</span>
   </footer>
-  <script src="app.js?v=20261219b" defer></script>
+  <script src="app.js?v=20261219c" defer></script>
 </body>
 </html>

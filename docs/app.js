@@ -490,67 +490,74 @@ function renderIntegrity() {
   ].map(([t2, d]) => `<div class="card"><strong>${t2}</strong><span>${d}</span></div>`).join('');
 }
 
-// --- 3. Tooling Landscape (BI, Python/R & JS 2D/3D) ---
-let toolTab = 'bi';
-const TOOL_SETS = {
-  bi: {
-    lbl: 'BI & Design Tools',
-    cols: ['Tool', 'Category', 'Strengths & Workflow', 'Licensing'],
-    rows: [
-      ['Tableau', 'BI Platform', 'Drag-and-drop exploration, Show Me, LOD expressions, .twbx & Tableau Public', 'Desktop Paid / Free Public'],
-      ['Power BI', 'BI Platform', 'Tight Excel/Azure integration, DAX modeling & lower enterprise licensing cost', 'Desktop Free / Pro'],
-      ['Looker Studio', 'BI Platform', 'Free browser dashboards with live BigQuery, Sheets & GA4 connectors', 'Free (Google)'],
-      ['Excel / Sheets', 'Spreadsheets', 'Fastest ad-hoc pivot tables & quick stakeholder summaries', 'Office / Free Sheets'],
-      ['Datawrapper / Flourish', 'Editorial Design', 'Clean responsive journalism charts & bar races without coding', 'Freemium'],
-    ],
-  },
-  pyR: {
-    lbl: 'Python & R Code',
-    cols: ['Library', 'Language', 'Ideal For', 'Key Advantage'],
-    rows: [
-      ['Matplotlib', 'Python', 'Custom figure axes, typography & publication figures', 'Low-level control over every element'],
-      ['Seaborn', 'Python', 'Statistical EDA (histplot, boxplot, violin, heatmaps)', 'Concise statistical defaults'],
-      ['Plotly', 'Python / Web', 'Interactive hover/zoom & 3D scatter/surface notebooks', 'Standalone HTML + Dash apps'],
-      ['ggplot2', 'R', 'Publication-grade charts via Grammar of Graphics', 'Declarative data+aes+geom layers'],
-    ],
-  },
-  js2d: {
-    lbl: 'JavaScript 2D Libraries',
-    cols: ['Library', 'Best For', 'Rendering', 'License & Trade-off'],
-    rows: [
-      ['Chart.js', 'Quick standard dashboards', 'HTML5 Canvas', 'MIT (~60 KB) — easy setup, less flexible for bespoke custom layouts'],
-      ['D3.js', 'Completely custom visuals', 'SVG, Canvas, HTML', 'BSD-3 / ISC — total pixel control, steep manual axes/tooltip curve'],
-      ['Apache ECharts', 'Enterprise & large datasets', 'Canvas & SVG', 'Apache 2.0 (~300 KB) — rich chart/map catalog, heavier bundle'],
-      ['ApexCharts', 'Polished SaaS admin panels', 'SVG', 'MIT — sleek defaults & animations, slower on massive point counts'],
-      ['Plotly.js', 'Scientific & 3D analytics', 'SVG & WebGL', 'MIT (>1 MB) — built-in zoom/3D/stats, very large bundle size'],
-      ['Recharts', 'React & Next.js apps', 'SVG (on D3)', 'MIT — clean declarative React JSX, tied strictly to React'],
-      ['Highcharts', 'Accessibility & financial', 'SVG', 'Commercial (Free non-commercial) — best ARIA support, paid commercial license'],
-    ],
-  },
-  js3d: {
-    lbl: 'Rendering Tech & 3D Support',
-    cols: ['Library', 'Rendering Tech', '3D Support', 'Best Use Case & License'],
-    rows: [
-      ['Three.js', 'WebGL / WebGPU', 'Native 3D Engine', 'Custom 3D scenes, spatial geometry & simulations · MIT'],
-      ['Plotly.js', 'SVG / WebGL', 'Built-in 3D Charts', '3D scatter, 3D surface plots & scientific analytics · MIT'],
-      ['Apache ECharts', 'Canvas / SVG / WebGL', 'Via echarts-gl', 'High-volume enterprise dashboards & 3D globes · Apache 2.0'],
-      ['D3.js', 'SVG / Canvas / HTML', '2D (3D via projection)', 'Bespoke editorial graphics & custom layouts · ISC'],
-      ['Chart.js', 'HTML5 Canvas', 'None (2D only)', 'Fast, lightweight standard dashboard charts · MIT'],
-    ],
-  },
-};
+// --- 3. Broad Classification: BI Platforms, Code Libraries (Python/R/JS) & Spreadsheets/Design ---
+let toolTab = 'all';
+const TOOL_TABS = [
+  { id: 'all', lbl: 'All 3 Categories' },
+  { id: 'bi', lbl: '1. BI & Dashboarding' },
+  { id: 'pyr', lbl: '2A. Code: Python & R' },
+  { id: 'js', lbl: '2B. Code: JS 2D & 3D' },
+  { id: 'design', lbl: '3. Spreadsheets & Design' },
+];
+const MD_STACK = 'https://github.com/amirthaganeshp/data-visualization-fundamentals/blob/main/04_bi_and_coding_viz_stack';
+const TOOLS_ALL = [
+  // 1. BI Platforms
+  { name: 'Tableau', cat: 'bi', badge: 'BI Platform · VizQL / .hyper', best: 'Ad-hoc visual discovery, LOD calculations, geographic maps & Tableau Public portfolios.', trade: 'Creator licenses cost more; Tableau Public requires extracts.', guide: 'https://www.tableau.com/learn/training', md: `${MD_STACK}/01_bi_and_dashboarding_platforms.md`, qx: 115, qy: 62 },
+  { name: 'Microsoft Power BI', cat: 'bi', badge: 'BI Platform · DAX & VertiPaq', best: 'Excel/Microsoft 365 integration, star-schema DAX modeling & low Pro seat cost.', trade: 'Windows-only authoring app; DAX filter context takes practice.', guide: 'https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview', md: `${MD_STACK}/01_bi_and_dashboarding_platforms.md`, qx: 105, qy: 76 },
+  { name: 'Google Looker Studio', cat: 'bi', badge: 'BI Platform · Free Web BI', best: 'Zero-cost browser dashboards wired live to BigQuery, Sheets & Google Analytics.', trade: 'Less suited for complex multi-table LOD modeling.', guide: 'https://support.google.com/looker-studio/answer/6283323', md: `${MD_STACK}/01_bi_and_dashboarding_platforms.md`, qx: 82, qy: 104 },
+  // 2A. Code: Python & R
+  { name: 'Matplotlib', cat: 'pyr', badge: 'Python · Static Precision', best: 'Total control over every axis spine, annotation & publication PDF/SVG figure.', trade: 'Verbose boilerplate; static images by default.', guide: 'https://matplotlib.org/stable/tutorials/index.html', md: `${MD_STACK}/02_code_libraries_python_and_r.md`, qx: 268, qy: 96 },
+  { name: 'Seaborn', cat: 'pyr', badge: 'Python · Statistical EDA', best: '1-line histograms, KDEs, violins, boxplots & correlation heatmaps on DataFrames.', trade: 'Built on Matplotlib so static without hover tooltips.', guide: 'https://seaborn.pydata.org/tutorial.html', md: `${MD_STACK}/02_code_libraries_python_and_r.md`, qx: 222, qy: 108 },
+  { name: 'Plotly (Python)', cat: 'pyr', badge: 'Python · Interactive + 3D', best: 'Zoom/hover EDA, funnel/Sankey & 3D scatter/surface plots + Dash apps.', trade: 'Large bundled HTML size (>1 MB offline).', guide: 'https://plotly.com/python/getting-started/', md: `${MD_STACK}/02_code_libraries_python_and_r.md`, qx: 236, qy: 56 },
+  { name: 'Altair (Vega-Lite)', cat: 'pyr', badge: 'Python · Declarative Grammar', best: 'Concise Grammar of Graphics syntax + linked brush filtering in web notebooks.', trade: 'Default 5,000-row inline JSON cap unless optimized.', guide: 'https://altair-viz.github.io/getting_started/overview.html', md: `${MD_STACK}/02_code_libraries_python_and_r.md`, qx: 248, qy: 82 },
+  { name: 'R ggplot2', cat: 'pyr', badge: 'R · Grammar of Graphics', best: 'Composable publication-grade layered visuals (data + aes + geom + facet).', trade: 'Requires R/tidyverse; static unless paired with Shiny.', guide: 'https://ggplot2.tidyverse.org/', md: `${MD_STACK}/02_code_libraries_python_and_r.md`, qx: 256, qy: 72 },
+  // 2B. Code: JS 2D & 3D
+  { name: 'Chart.js', cat: 'js', badge: 'JS · HTML5 Canvas · 2D · MIT', best: 'Lightweight (~60 KB) plug-and-play standard bars, lines & donut cards.', trade: '2D only; less flexible for custom bespoke layouts.', guide: 'https://www.chartjs.org/docs/latest/getting-started/', md: `${MD_STACK}/03_javascript_and_3d_viz_libraries.md`, qx: 204, qy: 124 },
+  { name: 'D3.js', cat: 'js', badge: 'JS · SVG / Canvas / HTML · BSD-3', best: 'Bespoke interactive editorial visuals with total pixel-level control.', trade: 'Steep learning curve (build scales, axes & tooltips manually).', guide: 'https://d3js.org/getting-started', md: `${MD_STACK}/03_javascript_and_3d_viz_libraries.md`, qx: 344, qy: 44 },
+  { name: 'Apache ECharts', cat: 'js', badge: 'JS · Canvas / SVG / echarts-gl · Apache 2.0', best: 'High-volume enterprise dashboards, rich maps, Sankey & 3D globes.', trade: 'Heavier bundle size (~300 KB).', guide: 'https://echarts.apache.org/handbook/en/get-started/', md: `${MD_STACK}/03_javascript_and_3d_viz_libraries.md`, qx: 292, qy: 42 },
+  { name: 'ApexCharts', cat: 'js', badge: 'JS · SVG · 2D · MIT', best: 'Modern, polished SaaS admin panels with sleek tooltips out-of-the-box.', trade: 'SVG slows down on massive high-density point counts.', guide: 'https://apexcharts.com/docs/installation/', md: `${MD_STACK}/03_javascript_and_3d_viz_libraries.md`, qx: 218, qy: 118 },
+  { name: 'Plotly.js', cat: 'js', badge: 'JS · SVG / WebGL · Built-in 3D · MIT', best: 'Scientific statistics, box/violin & built-in 3D surface/scatter plots.', trade: 'Very large bundle size (>1 MB).', guide: 'https://plotly.com/javascript/getting-started/', md: `${MD_STACK}/03_javascript_and_3d_viz_libraries.md`, qx: 274, qy: 48 },
+  { name: 'Recharts', cat: 'js', badge: 'JS · SVG (on D3) · React · MIT', best: 'Clean declarative JSX chart components inside React & Next.js apps.', trade: 'Tied strictly to React.', guide: 'https://recharts.org/en-US/guide', md: `${MD_STACK}/03_javascript_and_3d_viz_libraries.md`, qx: 230, qy: 110 },
+  { name: 'Highcharts', cat: 'js', badge: 'JS · SVG · Accessibility & Stock', best: 'Top-tier ARIA screen-reader accessibility & financial candlestick stock UI.', trade: 'Requires paid license for commercial products.', guide: 'https://www.highcharts.com/docs/index', md: `${MD_STACK}/03_javascript_and_3d_viz_libraries.md`, qx: 242, qy: 90 },
+  { name: 'Three.js', cat: 'js', badge: 'JS · WebGL / WebGPU · Native 3D · MIT', best: 'Custom 3D spatial point clouds, globes, simulations & hardware digital twins.', trade: 'Low-level 3D scene/camera setup (not a prebuilt bar chart library).', guide: 'https://threejs.org/docs/#manual/en/introduction/Creating-a-scene', md: `${MD_STACK}/03_javascript_and_3d_viz_libraries.md`, qx: 356, qy: 30 },
+  // 3. Spreadsheets & Design Tools
+  { name: 'Microsoft Excel', cat: 'design', badge: 'Spreadsheet · PivotCharts', best: 'Ad-hoc financial variance bridges, PivotTables & fast stakeholder decks.', trade: 'Defaults have heavy clutter; slows near 1M rows.', guide: 'https://support.microsoft.com/en-us/office/create-a-chart-from-start-to-finish-0baf399e-dd61-4e18-8a73-b3fd5d5680c2', md: `${MD_STACK}/04_spreadsheets_and_design_tools.md`, qx: 56, qy: 132 },
+  { name: 'Google Sheets', cat: 'design', badge: 'Spreadsheet · Collaborative Web', best: 'Zero-install team trackers & Connected Sheets over BigQuery tables.', trade: 'Fewer fine typography controls than Excel/Datawrapper.', guide: 'https://support.google.com/docs/answer/63824', md: `${MD_STACK}/04_spreadsheets_and_design_tools.md`, qx: 48, qy: 140 },
+  { name: 'Datawrapper', cat: 'design', badge: 'Editorial Design · Newsroom UI', best: 'Responsive journalism charts, choropleths & automatic colorblind checks.', trade: 'Snapshot-oriented rather than live warehouse self-serve.', guide: 'https://academy.datawrapper.de/', md: `${MD_STACK}/04_spreadsheets_and_design_tools.md`, qx: 118, qy: 120 },
+  { name: 'Flourish', cat: 'design', badge: 'Editorial Design · Scrollytelling', best: 'No-code animated bar-chart races, Sankey stories & rich visual templates.', trade: 'Free tier makes underlying datasets public.', guide: 'https://help.flourish.studio/en/', md: `${MD_STACK}/04_spreadsheets_and_design_tools.md`, qx: 136, qy: 108 },
+];
 const REC_DATA = {
   bi: { rec: 'Pick Power BI (Microsoft/DAX), Tableau (LOD/visual discovery), or Looker Studio (free BigQuery).', code: "// Tableau Safe Margin & FIXED Regional Share\nSUM([Profit]) / NULLIF(SUM([Sales]), 0)\nSUM([Sales]) / MAX({ FIXED [Region] : SUM([Sales]) })" },
   eda: { rec: 'Pick Python Seaborn/Plotly for statistical distributions & R ggplot2 for layered Grammar of Graphics.', code: "import seaborn as sns\nsns.violinplot(data=df, x='region', y='profit', inner='quartile')\n# R: ggplot(df, aes(region, profit)) + geom_violin() + theme_minimal()" },
   web2d: { rec: 'Pick Chart.js (~60KB Canvas), Recharts (React JSX), or ApexCharts (SaaS admin panels).', code: "new Chart(ctx, {\n  type: 'bar',\n  data: { labels: ['East','West'], datasets: [{ data: [790, 730] }] },\n  options: { scales: { y: { beginAtZero: true } } }\n});" },
-  bespoke: { rec: 'Pick D3.js for bespoke interactive SVG or Datawrapper/Flourish for newsrooms.', code: "const x = d3.scaleLinear().domain([0, 800]).range([0, 360]);\nd3.select('svg').selectAll('rect').data([790, 730])\n  .join('rect').attr('width', d => x(d)).attr('height', 24);" },
+  bespoke: { rec: 'Pick D3.js for bespoke interactive SVG or Datawrapper/Flourish for zero-code newsrooms.', code: "const x = d3.scaleLinear().domain([0, 800]).range([0, 360]);\nd3.select('svg').selectAll('rect').data([790, 730])\n  .join('rect').attr('width', d => x(d)).attr('height', 24);" },
   viz3d: { rec: 'Pick Three.js (native WebGL/WebGPU 3D), Plotly.js (built-in 3D charts), or ECharts-GL (3D globes).', code: "Plotly.newPlot('plot3d', [{\n  type: 'scatter3d', mode: 'markers',\n  x: [1,2,3], y: [4,5,6], z: [7,2,9]\n}]);" },
 };
 function renderTools() {
-  document.getElementById('toolTabs').innerHTML = Object.entries(TOOL_SETS).map(([id, s]) => `<button type="button" class="seg-btn ${id === toolTab ? 'active' : ''}" data-id="${id}">${s.lbl}</button>`).join('');
+  document.getElementById('toolTabs').innerHTML = TOOL_TABS.map((x) => `<button type="button" class="seg-btn ${x.id === toolTab ? 'active' : ''}" data-id="${x.id}">${x.lbl}</button>`).join('');
   document.getElementById('toolTabs').querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => { toolTab = b.dataset.id; renderTools(); }));
-  const cur = TOOL_SETS[toolTab];
-  document.getElementById('toolTableWrap').innerHTML = `<table><tr>${cur.cols.map((c) => `<th>${c}</th>`).join('')}</tr>${cur.rows.map((r) => `<tr>${r.map((v, i) => `<td>${i === 0 ? `<strong>${v}</strong>` : v}</td>`).join('')}</tr>`).join('')}</table>`;
+
+  const catColor = { bi: '#38bdf8', pyr: '#34d399', js: '#a78bfa', design: '#fb923c' };
+  const pts = TOOLS_ALL.map((tool) => {
+    const active = toolTab === 'all' || tool.cat === toolTab;
+    return `<circle cx="${tool.qx}" cy="${tool.qy}" r="${active ? 6.5 : 4.5}" fill="${catColor[tool.cat]}" opacity="${active ? 0.92 : 0.25}"/><text x="${Math.min(340, tool.qx + 8)}" y="${tool.qy + 3}" fill="var(--text)" font-size="8.5" opacity="${active ? 0.95 : 0.22}">${tool.name.replace('Microsoft ', '').replace('Google ', '').replace('Apache ', '')}</text>`;
+  }).join('');
+  document.getElementById('toolQuadSvg').innerHTML = `<svg viewBox="0 0 390 175"><text x="8" y="13" fill="var(--muted)" font-size="10">Visual Map: Setup Speed vs Code Control &amp; 2D/3D Scale</text><line x1="190" y1="22" x2="190" y2="156" stroke="var(--border)" stroke-dasharray="3,3"/><line x1="22" y1="88" x2="375" y2="88" stroke="var(--border)" stroke-dasharray="3,3"/><text x="24" y="168" fill="var(--muted)" font-size="9">← No-Code / Drag &amp; Drop</text><text x="260" y="168" fill="var(--muted)" font-size="9">Code &amp; Custom Engine →</text><text x="24" y="28" fill="#38bdf8" font-size="8.5">● BI</text><text x="58" y="28" fill="#34d399" font-size="8.5">● Python/R</text><text x="118" y="28" fill="#a78bfa" font-size="8.5">● JS 2D/3D</text><text x="178" y="28" fill="#fb923c" font-size="8.5">● Spreadsheets/Design</text>${pts}</svg>`;
+
+  const visible = toolTab === 'all' ? TOOLS_ALL : TOOLS_ALL.filter((x) => x.cat === toolTab);
+  document.getElementById('toolCards').innerHTML = visible.map((tool) => `
+    <div class="card">
+      <span class="badge-pill">${tool.badge}</span>
+      <strong>${tool.name}</strong>
+      <span><b>Use:</b> ${tool.best}<br><b>Trade-off:</b> ${tool.trade}</span>
+      <div class="tool-links">
+        <a class="mini-link" href="${tool.guide}" target="_blank" rel="noopener">Start Guide ↗</a>
+        <a class="mini-link" href="${tool.md}" target="_blank" rel="noopener">.md Deep Dive ↗</a>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('toolTableWrap').innerHTML = `<table><tr><th>Tool / Library</th><th>Broad Category</th><th>Engine / Key Capability</th><th>Start Guide</th></tr>${visible.map((tool) => `<tr><td><strong>${tool.name}</strong></td><td>${tool.cat === 'bi' ? 'BI Platform' : tool.cat === 'pyr' ? 'Code (Python / R)' : tool.cat === 'js' ? 'Code (JS 2D/3D)' : 'Spreadsheets & Design'}</td><td>${tool.badge}</td><td><a href="${tool.guide}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Docs ↗</a></td></tr>`).join('')}</table>`;
+
   const rec = REC_DATA[document.getElementById('recFlow').value];
   document.getElementById('recResult').textContent = rec.rec;
   document.getElementById('toolCode').textContent = rec.code;
