@@ -14,7 +14,7 @@ body { margin: 0; font-family: "Inter", system-ui, -apple-system, sans-serif; ba
 .hero { padding: 26px 0 14px; }
 .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
 h1 { margin: 0 0 8px; font-size: clamp(1.65rem, 3.2vw, 2.35rem); line-height: 1.15; }
-.lead { margin: 0 0 12px; color: var(--muted); max-width: 840px; }
+.lead { margin: 0 0 12px; color: var(--muted); max-width: 860px; }
 .chap-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
 .chap-pills a { font-size: 12px; font-weight: 600; color: var(--accent); text-decoration: none; border: 1px solid var(--border); background: var(--surface); padding: 4px 10px; border-radius: 999px; }
 .chap-pills a:hover { border-color: var(--accent); }
@@ -26,6 +26,9 @@ h1 { margin: 0 0 8px; font-size: clamp(1.65rem, 3.2vw, 2.35rem); line-height: 1.
 .seg-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
 .seg-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
 .seg-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); color: var(--accent); }
+.wf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.wf-pill { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.wf-pill.active { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 18%, var(--surface)); color: var(--accent-2); }
 .tax-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 8px; margin-bottom: 14px; }
 .tax-tile { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 9px; padding: 8px 10px; text-align: left; cursor: pointer; font-size: 12px; transition: border-color 0.14s ease, transform 0.1s ease; }
 .tax-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
@@ -34,8 +37,10 @@ h1 { margin: 0 0 8px; font-size: clamp(1.65rem, 3.2vw, 2.35rem); line-height: 1.
 .tax-tile span { font-size: 11px; color: var(--muted); }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
 @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
-.chart-wrap { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+.chart-wrap { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
 .chart-wrap svg { width: 100%; height: auto; display: block; }
+.quad-full { max-width: 780px; margin: 0 auto 14px; }
+.plate-img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); display: block; background: #fff; }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
 .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; font-size: 12.5px; }
 a.card { display: block; color: inherit; text-decoration: none; transition: border-color 0.15s ease, transform 0.12s ease; }

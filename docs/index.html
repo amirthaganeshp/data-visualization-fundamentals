@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Data Visualization Fundamentals | Exhaustive Chart Taxonomy, Industry KPIs &amp; Tooling</title>
-  <meta name="description" content="Visual classification of 30+ chart types across 7 families, industry-specific visualization blueprints, visual integrity principles, BI platforms (Tableau, Power BI, Looker), Python/R, and JS 2D/3D WebGL libraries.">
+  <title>Data Visualization Fundamentals | Tufte Principles, Workflows, Classics &amp; Tooling</title>
+  <meta name="description" content="Edward Tufte's 6 Graphical Integrity Principles, 5-step & 7-stage Fry workflows, Minard 1812, Playfair 1786 & Challenger 1986 case studies, 36-chart visual taxonomy, industry blueprints, and BI/Python/R/JS 2D/3D tooling.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261219c">
+  <link rel="stylesheet" href="style.css?v=20261219d">
   <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 </head>
 <body>
@@ -28,26 +28,77 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Chart Classification · Industry Playbooks · Visual Integrity · BI &amp; Code Tooling</p>
+      <p class="eyebrow">Tufte’s 6 Principles · 5-Step &amp; Fry 7-Stage Workflows · Classics · 36-Chart Taxonomy · Tooling</p>
       <h1>Data Visualization Fundamentals</h1>
       <p class="lead">
-        Exhaustive visual taxonomy of <strong>30+ chart types across 7 analytical families</strong>, proven <strong>industry visualization blueprints</strong>, live <strong>visual design honesty checks</strong>, and complete tooling across <strong>BI (Power BI, Looker Studio, Tableau)</strong>, <strong>Python/R</strong>, and <strong>JavaScript 2D &amp; 3D</strong>.
+        Start from <strong>Edward Tufte’s 6 Principles of Graphical Integrity</strong>, step through the <strong>5-Step &amp; Ben Fry 7-Stage Pipelines</strong>, study historical masterpieces (<strong>Minard 1812</strong>, <strong>Challenger O-Ring 1986</strong>, <strong>Playfair 1786</strong>), browse <strong>36 visual chart anatomies</strong>, and compare <strong>BI, Python/R, JS 2D/3D &amp; Spreadsheet tools</strong>.
       </p>
       <div class="chap-pills">
-        <a href="#chTaxonomy">0. Visual Chart Taxonomy (30+ Charts)</a>
-        <a href="#chIndustry">1. Best Charts by Industry</a>
-        <a href="#chIntegrity">2. Visual Design &amp; Integrity</a>
-        <a href="#chTools">3. BI, Python/R &amp; JS 2D/3D Stack</a>
-        <a href="#chTableauMini">4. Tableau BI Submodule</a>
-        <a href="#chModules">5. Curriculum Folders</a>
+        <a href="#chFoundations">0. Tufte’s 6 Principles &amp; Workflows</a>
+        <a href="#chClassics">1. Classic Masterpieces (Minard · Challenger)</a>
+        <a href="#chTaxonomy">2. Visual Chart Taxonomy (36 Charts)</a>
+        <a href="#chIndustry">3. Industry Playbooks</a>
+        <a href="#chIntegrity">4. Axis &amp; Color Honesty Lab</a>
+        <a href="#chTools">5. Broad Tool Quadrant &amp; Start Guides</a>
+        <a href="#chTableauMini">6. Tableau Submodule</a>
+        <a href="#chModules">7. Curriculum Guides</a>
+      </div>
+    </section>
+
+    <section id="chFoundations" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>0. Start Here: Tufte’s 6 Graphical Integrity Principles &amp; Creation Workflows</h2>
+          <p>Toggle between the 5-Step Practical Workflow and Ben Fry’s 7-Stage Pipeline, and test Tufte’s Lie Factor &amp; Inflation-Adjusted Dollars live.</p>
+        </div>
+        <div id="wfTabs" class="seg-buttons"></div>
+      </div>
+      <div id="wfSteps" class="wf-row"></div>
+      <div id="wfDetail" class="meta-bar" style="margin-bottom:14px;"></div>
+
+      <div class="two-col">
+        <div id="tufteCards" class="card-grid"></div>
+        <div class="panel" style="background:var(--surface-2);">
+          <div class="inline-controls">
+            <label>Bar Visual Multiplier: <strong id="lieMultVal">1.0×</strong>
+              <input id="lieMult" type="range" min="1.0" max="4.0" step="0.5" value="1.0">
+            </label>
+            <label>Time-Series Dollars:
+              <select id="moneyMode">
+                <option value="real">Inflation-Adjusted (Real $ — Honest)</option>
+                <option value="nom">Nominal Dollars (Unadjusted — Exaggerated)</option>
+              </select>
+            </label>
+          </div>
+          <div id="tufteSvg" class="chart-wrap"></div>
+          <div id="tufteMeta" class="meta-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chClassics" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>1. Classic Data Visualization Masterpieces &amp; Life-Saving Case Studies</h2>
+          <p>Explore Minard’s 1812 Napoleon Russian Campaign (6 variables), Challenger O-Ring Before vs Tufte Scatter, Playfair 1786 &amp; John Snow 1854.</p>
+        </div>
+        <div id="classicTabs" class="seg-buttons"></div>
+      </div>
+      <div class="inline-controls" id="challengerCtrl" style="display:none;">
+        <span>Challenger 1986 Comparison:</span>
+        <div id="chalBtns" class="seg-buttons"></div>
+      </div>
+      <div class="two-col">
+        <div id="classicVisual" class="chart-wrap"></div>
+        <div id="classicInfo"></div>
       </div>
     </section>
 
     <section id="chTaxonomy" class="panel section">
       <div class="sec-head row-between">
         <div>
-          <h2>0. Visual Classification of Visualization Types (7 Families · 30+ Charts)</h2>
-          <p>Filter by analytical family, then click any chart tile to inspect its visual anatomy, required data, industry best fits, and pitfalls.</p>
+          <h2>2. Exhaustive Visual Classification (7 Families · 36 Charts)</h2>
+          <p>Filter by analytical family and click any chart tile to inspect its SVG anatomy, required data types, best industries, and pitfalls.</p>
         </div>
         <div id="famTabs" class="seg-buttons"></div>
       </div>
@@ -61,8 +112,8 @@
     <section id="chIndustry" class="panel section">
       <div class="sec-head row-between">
         <div>
-          <h2>1. Industry Visualization Playbook: Best Charts &amp; KPIs by Domain</h2>
-          <p>Select an industry to see the highest-signal 3-chart executive layout, key KPIs, recommended libraries, and domain traps.</p>
+          <h2>3. Industry Visualization Playbook: Best Charts &amp; KPIs by Domain</h2>
+          <p>Select an industry to inspect its 3-chart executive layout, key KPIs, and domain pitfalls.</p>
         </div>
         <div id="indTabs" class="seg-buttons"></div>
       </div>
@@ -75,8 +126,8 @@
     <section id="chIntegrity" class="panel section">
       <div class="sec-head row-between">
         <div>
-          <h2>2. Visual Design &amp; Data Integrity Lab (Honest vs Misleading Toggle)</h2>
-          <p>Test how zero-baselines, purposeful color, colorblind-safe Blue/Orange palettes, and sorting protect executive truth.</p>
+          <h2>4. Visual Design Honesty Lab (Zero Baseline, Purposeful Accent &amp; Colorblind-Safe)</h2>
+          <p>Toggle live between Honest Design vs Truncated Y-Axis vs Cluttered Rainbow Sorting.</p>
         </div>
         <div id="intTabs" class="seg-buttons"></div>
       </div>
@@ -89,13 +140,13 @@
     <section id="chTools" class="panel section">
       <div class="sec-head row-between">
         <div>
-          <h2>3. Broad Classification of Visualization Tools &amp; Coding Libraries</h2>
-          <p>Explore the 3 broad families — <strong>BI &amp; Dashboarding Platforms</strong>, <strong>Code-Based Libraries (Python, R, JS 2D &amp; 3D)</strong>, and <strong>Spreadsheets &amp; Design Tools</strong> — with clickable Official Start Guides &amp; live stack map.</p>
+          <h2>5. Broad Classification of Tools &amp; Libraries (Setup Simplicity vs Code &amp; 3D Scale)</h2>
+          <p>Browse <strong>BI &amp; Dashboarding Platforms</strong>, <strong>Code Libraries (Python, R, JS 2D &amp; 3D)</strong>, and <strong>Spreadsheets &amp; Design Tools</strong> with direct Official Start Guide websites.</p>
         </div>
         <div id="toolTabs" class="seg-buttons"></div>
       </div>
+      <div id="toolQuadSvg" class="chart-wrap quad-full"></div>
       <div class="two-col" style="margin-bottom:14px;">
-        <div id="toolQuadSvg" class="chart-wrap"></div>
         <div class="panel" style="background:var(--surface-2);">
           <div class="inline-controls">
             <label>Primary Workflow Recommender:
@@ -108,9 +159,9 @@
               </select>
             </label>
           </div>
-          <div id="recResult" class="meta-bar" style="color:var(--text);margin-bottom:8px;"></div>
-          <pre id="toolCode" class="term"></pre>
+          <div id="recResult" class="meta-bar" style="color:var(--text);"></div>
         </div>
+        <pre id="toolCode" class="term"></pre>
       </div>
       <div id="toolCards" class="card-grid"></div>
       <div id="toolTableWrap" style="overflow-x:auto;margin-top:14px;"></div>
@@ -119,8 +170,8 @@
     <section id="chTableauMini" class="panel section">
       <div class="sec-head row-between">
         <div>
-          <h2>4. Specialized BI Spotlight: Tableau Submodule (<code>03_tableau_bi/</code>)</h2>
-          <p>Tableau is one dedicated subfolder inside this repository. Explore its core concepts interactively or open the full subfolder on GitHub.</p>
+          <h2>6. Specialized BI Spotlight: Tableau Submodule (<code>03_tableau_bi/</code>)</h2>
+          <p>Tableau is one dedicated subfolder inside this repository. Switch tabs or open the full subfolder on GitHub.</p>
         </div>
         <div id="tabMiniTabs" class="seg-buttons"></div>
       </div>
@@ -132,8 +183,8 @@
 
     <section id="chModules" class="section panel">
       <div class="sec-head">
-        <h2>5. Segmented Curriculum Folders &amp; Real Workbooks</h2>
-        <p>Click any folder card to read its Markdown guides, code snippets, or inspect packaged <code>.twbx</code> files.</p>
+        <h2>7. Curriculum Folders &amp; Start Guides</h2>
+        <p>Click any folder card to open its Markdown guides, code examples, or packaged <code>.twbx</code> files on GitHub.</p>
       </div>
       <div id="wbGrid" class="card-grid"></div>
     </section>
@@ -142,6 +193,6 @@
   <footer class="wrap footer">
     <span>Built from <a href="https://github.com/amirthaganeshp/data-visualization-fundamentals" target="_blank" rel="noopener">data-visualization-fundamentals</a> · Amirtha Ganesh Pugazhendhi</span>
   </footer>
-  <script src="app.js?v=20261219c" defer></script>
+  <script src="app.js?v=20261219d" defer></script>
 </body>
 </html>
